@@ -1,0 +1,316 @@
+/* css/styles.css (completo con extras para dashboard) */
+:root{
+  --primary:#E53935;
+  --primary-dark:#c62828;
+  --bg:#F5F8FA;
+  --card:#FFFFFF;
+  --muted:#6B7280;
+  --accent:#0F172A;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--accent);
+}
+
+/* container */
+.container{ width: min(1100px, 94%); margin: 0 auto; padding: 0 12px; }
+
+/* header */
+.site-header{ background:var(--primary); color:white; padding:12px 0; box-shadow: 0 6px 18px rgba(2,6,23,0.06); position:sticky; top:0; z-index:50; }
+.header-inner{ display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+.brand a{ color:white; text-decoration:none; font-weight:800; font-size:1.25rem; letter-spacing:0.2px; }
+.main-nav a{ color:white; margin-left:1rem; text-decoration:none; font-weight:600; }
+.header-actions{ display:flex; align-items:center; gap:1rem; color:white; }
+
+/* hero */
+.hero{ padding:3.5rem 0 1.5rem; display:flex; justify-content:center; align-items:center; }
+.hero-card{ width:100%; max-width:860px; background:var(--card); padding:2rem; border-radius:12px; box-shadow:0 16px 48px rgba(2,6,23,0.06); text-align:center; animation:fadeInUp .6s ease both; }
+.btn-primary{ background:var(--primary); color:#fff; padding:0.75rem 1rem; border:none; border-radius:10px; font-weight:700; cursor:pointer; box-shadow:0 8px 28px rgba(229,57,53,0.16); transition:transform .12s ease, box-shadow .12s ease; }
+.btn-primary:hover{ transform:translateY(-3px); background:var(--primary-dark); }
+
+/* grid & cards */
+.grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap:1rem; margin-top:1.25rem; }
+.card{ background:var(--card); padding:1.2rem; border-radius:12px; box-shadow:0 8px 24px rgba(2,6,23,0.04); animation:fadeIn .5s both; }
+.card h3{ margin:0 0 0.5rem; color:var(--primary); }
+
+/* forms */
+form{ display:flex; flex-direction:column; gap:0.75rem; }
+label{ font-size:0.9rem; color:var(--muted); }
+input[type="text"], input[type="email"], input[type="password"], input[type="date"], input[type="datetime-local"], select {
+  padding:0.7rem; border-radius:8px; border:1px solid #ECEFF3; background:#fff;
+}
+
+/* footer */
+.site-footer{ background:#0f172a; color:#fff; padding:1rem 0; margin-top:3rem; text-align:center; }
+
+/* animations */
+@keyframes fadeInUp { from{ opacity:0; transform:translateY(18px);} to{opacity:1; transform:none;} }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+
+/* responsive */
+@media (max-width:940px){ .grid{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width:640px){ .grid{ grid-template-columns: 1fr; } .header-inner{ flex-direction:column; align-items:flex-start; } }
+
+.small{ font-size:0.85rem; color:var(--muted); }
+.link{ color:var(--primary); text-decoration:none; font-weight:700; }
+
+/* ---------- DASHBOARD: SIDEBAR ---------- */
+.layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1rem;
+}
+@media (max-width:900px) {
+  .layout { grid-template-columns: 1fr; }
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #fff, #fff);
+  border-radius:12px;
+  padding:1rem;
+  box-shadow:0 8px 24px rgba(2,6,23,0.04);
+  height: calc(100vh - 140px);
+  position: sticky;
+  top: 76px;
+}
+.sidebar .profile { display:flex; gap:0.75rem; align-items:center; }
+.sidebar .avatar-sm { width:48px; height:48px; border-radius:999px; object-fit:cover; }
+.sidebar nav { margin-top:12px; display:flex; flex-direction:column; gap:8px; }
+.sidebar nav a { text-decoration:none; color:var(--accent); padding:8px 10px; border-radius:8px; display:flex; align-items:center; gap:8px; }
+.sidebar nav a:hover { background:#f8f9fb; transform:translateX(4px); transition:all .12s ease; }
+
+/* widgets area */
+.widgets { display:flex; flex-direction:column; gap:1rem; }
+.widget-row { display:flex; gap:1rem; flex-wrap:wrap; }
+.widget { flex:1; min-width:220px; padding:1rem; border-radius:12px; background:linear-gradient(180deg,#fff,#fff); box-shadow:0 6px 18px rgba(2,6,23,0.04); display:flex; align-items:center; justify-content:space-between; }
+
+/* tiny */
+.text-right{ text-align:right; }
+
+/* badges */
+.badge { background:var(--primary); color:#fff; padding:4px 8px; border-radius:999px; font-weight:700; }
+
+/* table simple */
+table { width:100%; border-collapse:collapse; }
+table thead th { text-align:left; padding:8px; color:var(--muted); font-weight:700; }
+table tbody td { padding:8px; border-top:1px solid #f1f3f5; }
+
+/* small utilities */
+.center { text-align:center; }
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  backdrop-filter: blur(10px);
+  background: rgba(255,255,255,0.85);
+  transition: all 0.3s;
+}
+.site-header a:hover {
+  color: #e53935;
+}
+
+/* === ESTILOS ADICIONALES PARA INDEX (mejoras visuales) === */
+
+/* Hero con fondo sutil y animación */
+.hero {
+  background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+}
+.hero h1, .hero h2 {
+  font-weight: 800;
+  color: var(--primary);
+}
+.hero p {
+  color: var(--muted);
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Cards con hover moderno */
+.card {
+  border: 1px solid #f1f3f5;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(229,57,53,0.08);
+}
+.card:hover::before {
+  opacity: 1;
+}
+
+/* Sección de CTA final */
+.cta-final {
+  background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  text-align: center;
+  padding: 3rem 1rem;
+  border-radius: 12px;
+  margin-top: 4rem;
+  box-shadow: 0 12px 32px rgba(229,57,53,0.2);
+}
+.cta-final h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+.cta-final p {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 1.5rem;
+}
+.cta-final .btn-primary {
+  background: #fff;
+  color: var(--primary-dark);
+  box-shadow: 0 6px 18px rgba(255,255,255,0.25);
+}
+.cta-final .btn-primary:hover {
+  background: #ffeaea;
+  transform: translateY(-4px);
+}
+
+/* Íconos de Bootstrap más atractivos */
+.bi {
+  color: var(--primary);
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* Animación suave al cargar las tarjetas */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.grid .card {
+  animation: fadeUp 0.5s ease forwards;
+}
+
+
+.dataTables_wrapper .dataTables_filter {
+    float: right !important;
+    margin-bottom: 10px;
+}
+
+.dataTables_wrapper .dataTables_length {
+    float: left !important;
+    margin-bottom: 10px;
+}
+
+table.dataTable thead th {
+    white-space: nowrap;
+}
+
+table.dataTable {
+    width: 100% !important;
+}
+
+
+/* ======== CONTENEDOR GENERAL ======== */
+.main-content {
+    margin-left: 250px;        /* ancho del sidebar */
+    padding: 20px;
+    min-height: calc(100vh - 80px); /* espacio para footer */
+    overflow-y: auto;          /* permite scroll */
+}
+
+/* ======== TITULO DE SECCIÓN ======== */
+.page-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* ======== FOOTER FIJO Y ELEGANTE ======== */
+footer {
+    position: relative; 
+    width: 100%;
+    bottom: 0;
+    padding: 20px 0;
+    text-align: center;
+    background: #212529;
+    color: white;
+}
+
+/* Mobile responsive para que no se mueva feo */
+@media (max-width: 992px) {
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+}
+
+/* ================================
+   FIX GLOBAL – SCROLL Y LAYOUT
+==================================*/
+
+/* Permite que toda la página pueda scrollear correctamente */
+html, body {
+    height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+
+/* Wrapper general del dashboard para evitar desbordes */
+.dashboard-wrapper {
+    display: flex;
+    min-height: calc(100vh - 80px);
+    margin-top: 80px; /* evita que se tape con el header */
+}
+
+/* Contenido principal que sí puede scrollear */
+.content-area {
+    flex: 1;
+    overflow-y: auto;
+    padding-bottom: 60px; /* evita que el footer lo tape */
+}
+
+/* Evita que el footer se suba o se corra al hacer zoom o achicar la pantalla */
+footer {
+    position: relative !important;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+}
+
+/* Asegura que la sidebar no bloquee el scroll total */
+.sidebar {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+}
+
+.btn-warning {
+    color: #fff;
+}
+
+.btnEliminar:hover {
+    transform: scale(1.05);
+}
+
+.btnEditar:hover {
+    transform: scale(1.05);
+}
+
+.modal-content {
+    border-radius: 12px !important;
+}
